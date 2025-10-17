@@ -199,12 +199,14 @@ const GestionDesServices = () => {
       .trim();
   };
 
+  // Filtrer les services
   const filteredServices = services.filter(service =>
     service.name.toLowerCase().includes(search.toLowerCase()) ||
     service.description.toLowerCase().includes(search.toLowerCase()) ||
     (service.category && service.category.toLowerCase().includes(search.toLowerCase()))
   );
 
+  // Charger les services
   if (loading) {
     return (
       <div className="p-4 sm:p-6 bg-gray-100 min-h-screen flex justify-center items-center">
